@@ -82,7 +82,7 @@ function ChangesPage() {
         ...form,
         scheduled_for: form.scheduled_for ? new Date(form.scheduled_for).toISOString() : null,
         user_id: u.user!.id,
-        history: history as unknown as Json,
+        history: history as unknown as NonNullable<Json>,
       });
       if (error) throw error;
     },
@@ -95,7 +95,7 @@ function ChangesPage() {
       const { data: u } = await supabase.auth.getUser();
       const note = status === "rejected" ? window.prompt("Reason for rejection?") ?? "" : undefined;
       const next = [...history, { at: new Date().toISOString(), by: u.user!.email ?? "", action: status, note }];
-      const { error } = await supabase.from("change_requests").update({ status, history: next as unknown as Json }).eq("id", id);
+      const { error } = await supabase.from("change_requests").update({ status, history: next as unknown as NonNullable<Json> }).eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => { toast.success("Status updated"); qc.invalidateQueries({ queryKey: ["change_requests"] }); },

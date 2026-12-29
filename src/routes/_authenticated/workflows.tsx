@@ -44,7 +44,7 @@ function WorkflowsPage() {
 
   const save = useMutation({
     mutationFn: async () => {
-      const payload = { name, steps: steps as unknown as Json };
+      const payload = { name, steps: steps as unknown as NonNullable<Json> };
       if (editingId) {
         const { error } = await supabase.from("workflows").update(payload).eq("id", editingId);
         if (error) throw error;
